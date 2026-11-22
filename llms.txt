@@ -1,0 +1,35 @@
+# Sparx Solver
+
+> Sparx Solver (also listed as "Solver for Sparx") is a free Chrome extension that reads Sparx Maths and Sparx Reader questions and answers them with AI. It shows the answer with a step-by-step explanation, and can optionally type the answer into the box for you. Not affiliated with Sparx Learning Ltd.
+
+## What it does
+
+- Sparx Maths: click the "S" button on a question to get the answer and full workings, including picture and graph questions.
+- Auto-fill: types the answer into the Sparx answer box; you choose whether to submit.
+- Bookwork checks: remembers answers so bookwork codes can be filled in automatically.
+- 100 Club: times-tables practice mode with a configurable minimum time per question.
+- Sparx Reader: answers the comprehension questions after each reading section.
+- Calculator helper and maths rendering (LaTeX/markdown) in the answer panel.
+
+## How to use it
+
+1. Install it from the Chrome Web Store: https://chromewebstore.google.com/detail/sparx-solver/hnalblmilgjpcmnhheijokjkblcgefjh
+2. Either paste a free API key (Groq or Google Gemini) into the popup, or subscribe to a paid plan that needs no key.
+3. Open a Sparx Maths or Sparx Reader question and click Solve or Auto-fill.
+
+## AI models
+
+- Free with your own key: Groq GPT-OSS 120B, Google Gemini Flash and Flash-Lite.
+- Paid with your own key: Anthropic Claude (Sonnet, Haiku), Gemini Pro.
+- No key needed: Solver for Sparx Pro plans (Maths, Maths Plus, Reader, Maths Plus + Reader), billed monthly or yearly through Stripe.
+
+## Privacy
+
+- With your own key, questions go straight from your browser to the AI provider you picked. The key stays in Chrome local storage.
+- The extension sends anonymous usage counts (how often features are used). No question text, answers or personal data.
+
+## Links
+
+- Website: https://sparxsolver.teodorocosta.com/
+- Chrome Web Store: https://chromewebstore.google.com/detail/sparx-solver/hnalblmilgjpcmnhheijokjkblcgefjh
+- Contact: teoflames@gmail.com

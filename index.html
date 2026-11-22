@@ -3,13 +3,28 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sparx Solver — AI homework helper for Sparx Maths</title>
-<meta name="description" content="Sparx Solver is a Chrome extension that reads and solves Sparx Maths questions using AI. Bring your own API key. Free and paid model support.">
+<title>Sparx Solver — AI answers for Sparx Maths and Sparx Reader</title>
+<meta name="description" content="Sparx Solver is a free Chrome extension that answers Sparx Maths and Sparx Reader questions with AI, with step-by-step workings, auto-fill and bookwork checks. Use a free API key or a no-key plan.">
 <meta name="theme-color" content="#7c6af7">
-<meta property="og:title" content="Sparx Solver — AI homework helper for Sparx Maths">
-<meta property="og:description" content="Chrome extension that reads and solves Sparx Maths questions using AI.">
+<link rel="canonical" href="https://sparxsolver.teodorocosta.com/">
+<meta property="og:title" content="Sparx Solver — AI answers for Sparx Maths and Sparx Reader">
+<meta property="og:description" content="Free Chrome extension that answers Sparx Maths and Sparx Reader questions with AI.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://teodorocosta.com/sparxsolver">
+<meta property="og:url" content="https://sparxsolver.teodorocosta.com/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Sparx Solver",
+  "alternateName": "Solver for Sparx",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Chrome",
+  "description": "Chrome extension that answers Sparx Maths and Sparx Reader questions with AI, with step-by-step workings, auto-fill and bookwork checks.",
+  "url": "https://sparxsolver.teodorocosta.com/",
+  "downloadUrl": "https://chromewebstore.google.com/detail/sparx-solver/hnalblmilgjpcmnhheijokjkblcgefjh",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "GBP" }
+}
+</script>
 <style>
   *,*::before,*::after { box-sizing: border-box; margin: 0; padding: 0; }
   :root {
@@ -216,13 +231,13 @@
     <div class="logo">S</div>
     <div class="meta">
       <h1>Sparx Solver</h1>
-      <div class="tagline">AI homework helper for Sparx Maths</div>
+      <div class="tagline">AI answers for Sparx Maths and Sparx Reader</div>
     </div>
   </header>
 
   <div class="hero">
-    <h2>Solve Sparx Maths questions with any AI you like.</h2>
-    <p>Sparx Solver is a Chrome extension that reads a Sparx Maths question, sends it to the AI model of your choice, and shows a clean answer + explanation. Bring your own key from Groq, Google, or Anthropic — the extension is free and open to any model you plug in.</p>
+    <h2>Answers for Sparx Maths and Sparx Reader, with the workings.</h2>
+    <p>Sparx Solver is a free Chrome extension. Click the "S" on a Sparx Maths question to get the answer and a step-by-step explanation, or let it answer the Sparx Reader questions for you. Use a free API key from Groq or Google, or pick a paid plan that needs no key.</p>
     <a class="cta" href="https://chromewebstore.google.com/detail/sparx-solver/hnalblmilgjpcmnhheijokjkblcgefjh" target="_blank" rel="noopener">Install from Chrome Web Store</a>
     <a class="cta-secondary" href="https://github.com/Teodoro-Costa" target="_blank" rel="noopener">Source on GitHub →</a>
   </div>
@@ -231,28 +246,28 @@
     <h3 class="section-title">Features</h3>
     <div class="features">
       <div class="feature">
-        <h4>Bring your own key</h4>
-        <p>Groq (free), Gemini (free), or Anthropic Claude (paid). Nothing is billed by the extension.</p>
+        <h4>Sparx Maths answers</h4>
+        <p>Answer plus full workings for text, picture and graph questions, with proper maths formatting.</p>
       </div>
       <div class="feature">
-        <h4>Reads text and images</h4>
-        <p>Handles image-based questions on supported vision models. Full markdown + LaTeX rendering.</p>
+        <h4>Sparx Reader</h4>
+        <p>Answers the comprehension questions after each reading section.</p>
       </div>
       <div class="feature">
         <h4>Auto-fill answers</h4>
         <p>Optional: types the answer into the box for you. You choose whether to submit.</p>
       </div>
       <div class="feature">
-        <h4>Bookwork tracking</h4>
-        <p>Keeps a history of solved questions so you can review your workings later.</p>
+        <h4>Bookwork checks</h4>
+        <p>Remembers your answers so bookwork codes can be filled in for you.</p>
       </div>
       <div class="feature">
         <h4>100 Club drill</h4>
         <p>Times-tables mode with a configurable minimum question time so answers look natural.</p>
       </div>
       <div class="feature">
-        <h4>Local storage only</h4>
-        <p>Your API key stays in your browser. No servers, no analytics.</p>
+        <h4>Free or no-key plans</h4>
+        <p>Free with a Groq or Gemini key, or use Claude and Gemini Pro keys. Paid plans need no key at all.</p>
       </div>
     </div>
   </section>
@@ -261,8 +276,8 @@
     <h3 class="section-title">How it works</h3>
     <ol class="steps">
       <li><strong>Install</strong> the extension from the Chrome Web Store.</li>
-      <li><strong>Add a free API key</strong> from Groq or Google AI Studio. Paste it into the popup.</li>
-      <li><strong>Open a Sparx question</strong>, click Solve or Auto-fill. Done.</li>
+      <li><strong>Add a free API key</strong> from Groq or Google AI Studio, or subscribe to a plan that needs no key.</li>
+      <li><strong>Open a Sparx Maths or Sparx Reader question</strong> and click Solve or Auto-fill. Done.</li>
     </ol>
   </section>
 
@@ -270,15 +285,23 @@
     <h3 class="section-title">FAQ</h3>
     <details>
       <summary>Is it free?</summary>
-      <p>The extension is free. You pay only for the AI you choose — and Groq and Gemini offer free tiers that cover typical homework use.</p>
+      <p>Yes. The extension is free, and Groq and Gemini give free API keys that cover typical homework use. If you'd rather not set up a key, the paid plans (Maths, Maths Plus, Reader, and Maths Plus + Reader) work straight away.</p>
     </details>
     <details>
-      <summary>Do you see my API key or my answers?</summary>
-      <p>No. Everything runs locally in your browser. There is no Sparx Solver server. Your key is stored in Chrome local storage and only sent directly to the AI provider you pick.</p>
+      <summary>Does it work on Sparx Reader?</summary>
+      <p>Yes. On Sparx Reader it answers the questions after each section, and can fill them in for you.</p>
+    </details>
+    <details>
+      <summary>Does it work on graph and picture questions?</summary>
+      <p>Yes, with models that can read images (Gemini, Claude, and the paid plans). Maths Plus uses a stronger model for graph questions.</p>
+    </details>
+    <details>
+      <summary>Do you see my API key or my questions?</summary>
+      <p>No. With your own key, questions go straight from your browser to the AI provider you picked, and the key stays in Chrome's local storage. The extension sends only anonymous usage counts (how often each feature is used), never question text, answers or personal data.</p>
     </details>
     <details>
       <summary>Which AI is best?</summary>
-      <p>Claude Sonnet 4.6 gives the most accurate maths answers if you're happy to pay. Groq's GPT-OSS is free and fast for text questions. Gemini Flash Latest is free and handles images.</p>
+      <p>Claude Sonnet gives the most accurate maths answers if you're happy to pay. Groq's GPT-OSS is free and fast for text questions. Gemini Flash is free and handles pictures and graphs.</p>
     </details>
   </section>
 
