@@ -6,11 +6,13 @@ import dashboard from './dashboard.html';
 
 export const EVENT_KEYS = ['open', 'solve', 'autofill_start', 'autofill_submit', 'club_start', 'club_answer', 'calc_open', 'bookwork_auto', 'ai_error',
   'stop_keyboard', 'stop_no_card', 'stop_no_box', 'stop_wrong', 'stop_picture', 'stop_error',
-  'reader_open', 'reader_answer', 'reader_ai', 'reader_autofill_start', 'reader_error'];
+  'reader_open', 'reader_answer', 'reader_ai', 'reader_autofill_start', 'reader_error',
+  'science_open', 'science_answer', 'science_ai', 'science_autofill_start', 'science_autofill_submit', 'science_error'];
 // An active user answered at least one question that day (opening Sparx isn't enough).
 const MATHS_ACTIVE = '(solve + autofill_submit + club_answer + bookwork_auto) > 0';
 const READER_ACTIVE = 'reader_answer > 0';
-const ACTIVE = `(${MATHS_ACTIVE} OR ${READER_ACTIVE})`;
+const SCIENCE_ACTIVE = 'science_answer > 0';
+const ACTIVE = `(${MATHS_ACTIVE} OR ${READER_ACTIVE} OR ${SCIENCE_ACTIVE})`;
 const MODELS = ['groq', 'claude', 'gemini', 'pro'];
 const MAX_DAYS_BACK = 8;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -77,12 +79,14 @@ async function stats(env) {
   const d90 = utcDay(89), d30 = utcDay(29), d7 = utcDay(6);
   const sums = EVENT_KEYS.map((k) => `SUM(${k}) AS ${k}`).join(', ');
   const [dauRows, wau, mau, ev7, ev30, vers, models] = await env.DB.batch([
-    env.DB.prepare(`SELECT day, SUM(${ACTIVE}) AS users, SUM(${MATHS_ACTIVE}) AS maths, SUM(${READER_ACTIVE}) AS reader, COUNT(*) AS opened
+    env.DB.prepare(`SELECT day, SUM(${ACTIVE}) AS users, SUM(${MATHS_ACTIVE}) AS maths, SUM(${READER_ACTIVE}) AS reader, SUM(${SCIENCE_ACTIVE}) AS science, COUNT(*) AS opened
       FROM pings WHERE day >= ? GROUP BY day`).bind(d90),
     env.DB.prepare(`SELECT COUNT(DISTINCT CASE WHEN ${ACTIVE} THEN id END) AS n, COUNT(DISTINCT CASE WHEN ${MATHS_ACTIVE} THEN id END) AS maths,
-      COUNT(DISTINCT CASE WHEN ${READER_ACTIVE} THEN id END) AS reader FROM pings WHERE day >= ?`).bind(d7),
+      COUNT(DISTINCT CASE WHEN ${READER_ACTIVE} THEN id END) AS reader,
+      COUNT(DISTINCT CASE WHEN ${SCIENCE_ACTIVE} THEN id END) AS science FROM pings WHERE day >= ?`).bind(d7),
     env.DB.prepare(`SELECT COUNT(DISTINCT CASE WHEN ${ACTIVE} THEN id END) AS n, COUNT(DISTINCT CASE WHEN ${MATHS_ACTIVE} THEN id END) AS maths,
-      COUNT(DISTINCT CASE WHEN ${READER_ACTIVE} THEN id END) AS reader FROM pings WHERE day >= ?`).bind(d30),
+      COUNT(DISTINCT CASE WHEN ${READER_ACTIVE} THEN id END) AS reader,
+      COUNT(DISTINCT CASE WHEN ${SCIENCE_ACTIVE} THEN id END) AS science FROM pings WHERE day >= ?`).bind(d30),
     env.DB.prepare(`SELECT ${sums} FROM pings WHERE day >= ?`).bind(d7),
     env.DB.prepare(`SELECT ${sums} FROM pings WHERE day >= ?`).bind(d30),
     env.DB.prepare('SELECT v, COUNT(*) AS n FROM pings WHERE day >= ? GROUP BY v').bind(d7),
@@ -93,15 +97,15 @@ async function stats(env) {
   const dau = [];
   for (let i = 89; i >= 0; i--) {
     const d = utcDay(i), r = byDay[d] || {};
-    dau.push({ day: d, users: r.users || 0, maths: r.maths || 0, reader: r.reader || 0, opened: r.opened || 0 });
+    dau.push({ day: d, users: r.users || 0, maths: r.maths || 0, reader: r.reader || 0, science: r.science || 0, opened: r.opened || 0 });
   }
   const clean = (row) => { const o = {}; EVENT_KEYS.forEach((k) => { if (row && row[k]) o[k] = row[k]; }); return o; };
   const toObj = (rows, k) => { const o = {}; rows.results.forEach((r) => { o[r[k]] = r.n; }); return o; };
   return {
     generated: new Date().toISOString(), dau,
     wau: wau.results[0].n, mau: mau.results[0].n,
-    wauSplit: { maths: wau.results[0].maths, reader: wau.results[0].reader },
-    mauSplit: { maths: mau.results[0].maths, reader: mau.results[0].reader },
+    wauSplit: { maths: wau.results[0].maths, reader: wau.results[0].reader, science: wau.results[0].science },
+    mauSplit: { maths: mau.results[0].maths, reader: mau.results[0].reader, science: mau.results[0].science },
     events7: clean(ev7.results[0]), events30: clean(ev30.results[0]),
     versions7: toObj(vers, 'v'), models7: toObj(models, 'model')
   };

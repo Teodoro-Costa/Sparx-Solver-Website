@@ -26,5 +26,11 @@ CREATE TABLE IF NOT EXISTS pings (
   reader_ai INTEGER NOT NULL DEFAULT 0,
   reader_autofill_start INTEGER NOT NULL DEFAULT 0,
   reader_error INTEGER NOT NULL DEFAULT 0,
+  science_open INTEGER NOT NULL DEFAULT 0,
+  science_answer INTEGER NOT NULL DEFAULT 0,
+  science_ai INTEGER NOT NULL DEFAULT 0,
+  science_autofill_start INTEGER NOT NULL DEFAULT 0,
+  science_autofill_submit INTEGER NOT NULL DEFAULT 0,
+  science_error INTEGER NOT NULL DEFAULT 0,
   PRIMARY KEY (day, id)
 ) WITHOUT ROWID;

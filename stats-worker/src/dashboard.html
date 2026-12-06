@@ -11,7 +11,7 @@
     --border: rgba(255,255,255,0.08); --border-strong: rgba(255,255,255,0.16);
     --text: #f5f5f7; --muted: rgba(245,245,247,0.65); --dim: rgba(245,245,247,0.45);
     --accent: #8b7bff; --accent-soft: rgba(139,123,255,0.18); --warn: #f2a65a;
-    --grid: rgba(255,255,255,0.07); --reader: #3fc1a5;
+    --grid: rgba(255,255,255,0.07); --reader: #3fc1a5; --science: #f2b84b; --total: #e8e8ee;
   }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; }
@@ -86,7 +86,7 @@
 
     <section class="card">
       <h2>Daily active users · 90 days</h2>
-      <div class="legend"><span><i style="background:var(--accent)"></i>Maths</span><span><i style="background:var(--reader)"></i>Reader</span><span style="color:var(--dim)">Active = answered at least one question that day (UTC)</span></div>
+      <div class="legend"><span><i style="background:var(--total)"></i>Total</span><span><i style="background:var(--accent)"></i>Maths</span><span><i style="background:var(--reader)"></i>Reader</span><span><i style="background:var(--science)"></i>Science</span><span style="color:var(--dim)">Active = answered at least one question that day (UTC)</span></div>
       <div class="chart-wrap" id="dauWrap">
         <svg id="dauChart" role="img" aria-label="Daily active users over the last 90 days"></svg>
         <div class="tip" id="dauTip"></div>
@@ -126,7 +126,9 @@
     ['club_start', '100 Club started'], ['club_answer', '100 Club answers'], ['calc_open', 'Calculator opened'],
     ['bookwork_auto', 'Bookwork auto-answered'], ['ai_error', 'AI errors'],
     ['reader_open', 'Reader: opened'], ['reader_answer', 'Reader: questions answered'], ['reader_ai', 'Reader: asked the AI'],
-    ['reader_autofill_start', 'Reader: auto-fill started'], ['reader_error', 'Reader: AI errors']
+    ['reader_autofill_start', 'Reader: auto-fill started'], ['reader_error', 'Reader: AI errors'],
+    ['science_open', 'Science: opened'], ['science_answer', 'Science: questions answered'], ['science_ai', 'Science: asked the AI'],
+    ['science_autofill_start', 'Science: auto-fill started'], ['science_autofill_submit', 'Science: auto-fill submitted'], ['science_error', 'Science: AI errors']
   ];
   var OUTCOMES = [
     ['autofill_submit', 'Submitted', false], ['stop_wrong', 'Marked wrong', true], ['stop_no_card', 'No card matched', true],
@@ -176,7 +178,7 @@
     var pts = data.dau, svg = el('dauChart'), wrap = el('dauWrap');
     var W = Math.max(320, wrap.clientWidth), H = 220, m = { l: 40, r: 12, t: 12, b: 26 };
     var iw = W - m.l - m.r, ih = H - m.t - m.b;
-    var maxV = Math.max.apply(null, pts.map(function (p) { return Math.max(p.users, p.maths || 0, p.reader || 0); }));
+    var maxV = Math.max.apply(null, pts.map(function (p) { return Math.max(p.users, p.maths || 0, p.reader || 0, p.science || 0); }));
     var step = maxV <= 5 ? 1 : Math.pow(10, Math.floor(Math.log10(maxV))) * (maxV / Math.pow(10, Math.floor(Math.log10(maxV))) > 5 ? 2 : 1);
     var top = Math.max(step, Math.ceil(maxV / step) * step);
     var x = function (i) { return m.l + (pts.length === 1 ? iw / 2 : i / (pts.length - 1) * iw); };
@@ -191,15 +193,12 @@
       g += '<text x="' + x(i) + '" y="' + (H - 6) + '" text-anchor="middle">' + d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' }) + '</text>';
     }
     function path(k) { return pts.map(function (p, i) { return (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(p[k] || 0).toFixed(1); }).join(' '); }
-    var line = path('maths'), rline = path('reader');
-    var area = path('users') + ' L' + x(pts.length - 1) + ' ' + y(0) + ' L' + x(0) + ' ' + y(0) + ' Z';
+    function stroke(k, c) { return '<path d="' + path(k) + '" fill="none" stroke="' + c + '" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>'; }
     svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
     svg.innerHTML = '<g class="axis">' + g + '</g>' +
-      '<path d="' + area + '" fill="var(--accent-soft)"/>' +
-      '<path d="' + line + '" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>' +
-      '<path d="' + rline + '" fill="none" stroke="var(--reader)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>' +
+      stroke('users', 'var(--total)') + stroke('maths', 'var(--accent)') + stroke('reader', 'var(--reader)') + stroke('science', 'var(--science)') +
       '<line id="xh" y1="' + m.t + '" y2="' + (m.t + ih) + '" stroke="var(--border-strong)" style="display:none"/>' +
-      '<circle id="xdot" r="4.5" fill="var(--accent)" stroke="var(--bg-2)" stroke-width="2" style="display:none"/>' +
+      '<circle id="xdot" r="4.5" fill="var(--total)" stroke="var(--bg-2)" stroke-width="2" style="display:none"/>' +
       '<rect x="' + m.l + '" y="' + m.t + '" width="' + iw + '" height="' + ih + '" fill="transparent" id="hit"/>';
     var tip = el('dauTip'), xh = svg.querySelector('#xh'), dot = svg.querySelector('#xdot');
     function hover(clientX) {
@@ -209,7 +208,7 @@
       xh.setAttribute('x1', px); xh.setAttribute('x2', px); xh.style.display = '';
       dot.setAttribute('cx', px); dot.setAttribute('cy', py); dot.style.display = '';
       var d = new Date(p.day + 'T00:00:00Z').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' });
-      tip.innerHTML = d + ' · <b>' + fmt(p.users) + '</b> active<br>Maths <b>' + fmt(p.maths) + '</b> · Reader <b>' + fmt(p.reader) + '</b> · opened Sparx <b>' + fmt(p.opened) + '</b>';
+      tip.innerHTML = d + ' · Total <b>' + fmt(p.users) + '</b><br>Maths <b>' + fmt(p.maths) + '</b> · Reader <b>' + fmt(p.reader) + '</b> · Science <b>' + fmt(p.science) + '</b>';
       tip.style.opacity = 1;
       var tx = px / W * r.width, tw = tip.offsetWidth;
       tip.style.left = Math.max(0, Math.min(r.width - tw, tx - tw / 2)) + 'px';
@@ -218,20 +217,20 @@
     var hit = svg.querySelector('#hit');
     hit.addEventListener('pointermove', function (e) { hover(e.clientX); });
     hit.addEventListener('pointerleave', function () { tip.style.opacity = 0; xh.style.display = 'none'; dot.style.display = 'none'; });
-    el('dauTable').innerHTML = '<tr><th>Day</th><th>Active</th><th>Maths</th><th>Reader</th><th>Opened</th></tr>' + pts.slice().reverse().map(function (p) {
-      return '<tr><td>' + p.day + '</td><td>' + fmt(p.users) + '</td><td>' + fmt(p.maths) + '</td><td>' + fmt(p.reader) + '</td><td>' + fmt(p.opened) + '</td></tr>';
+    el('dauTable').innerHTML = '<tr><th>Day</th><th>Total</th><th>Maths</th><th>Reader</th><th>Science</th></tr>' + pts.slice().reverse().map(function (p) {
+      return '<tr><td>' + p.day + '</td><td>' + fmt(p.users) + '</td><td>' + fmt(p.maths) + '</td><td>' + fmt(p.reader) + '</td><td>' + fmt(p.science) + '</td></tr>';
     }).join('');
   }
 
   function render() {
     var today = data.dau[data.dau.length - 1], yday = data.dau[data.dau.length - 2];
     el('tToday').textContent = fmt(today.users);
-    el('tTodayNote').textContent = 'Maths ' + fmt(today.maths) + ' · Reader ' + fmt(today.reader) + ' · yesterday ' + fmt(yday ? yday.users : 0);
+    el('tTodayNote').textContent = 'Maths ' + fmt(today.maths) + ' · Reader ' + fmt(today.reader) + ' · Science ' + fmt(today.science) + ' · yesterday ' + fmt(yday ? yday.users : 0);
     el('tWau').textContent = fmt(data.wau);
     el('tMau').textContent = fmt(data.mau);
     var ws = data.wauSplit || {}, ms = data.mauSplit || {};
-    el('tWauNote').textContent = 'last 7 days · Maths ' + fmt(ws.maths) + ' · Reader ' + fmt(ws.reader);
-    el('tMauNote').textContent = 'last 30 days · Maths ' + fmt(ms.maths) + ' · Reader ' + fmt(ms.reader);
+    el('tWauNote').textContent = 'last 7 days · Maths ' + fmt(ws.maths) + ' · Reader ' + fmt(ws.reader) + ' · Science ' + fmt(ws.science);
+    el('tMauNote').textContent = 'last 30 days · Maths ' + fmt(ms.maths) + ' · Reader ' + fmt(ms.reader) + ' · Science ' + fmt(ms.science);
     el('tSubmits').textContent = fmt((data.events7 || {}).autofill_submit);
     el('updated').textContent = 'Updated ' + new Date(data.generated).toLocaleString('en-GB') + ' · anonymous counts from the daily ping';
     renderDau();
